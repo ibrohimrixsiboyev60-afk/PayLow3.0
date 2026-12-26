@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayLow — быстрые платежи</title>
+  <meta name="description" content="PayLow — удобный личный кабинет для переводов и оплаты услуг.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styel.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <button class="brand" type="button" data-action="home" aria-label="На главную">
+        <span class="brand-mark"><span>P</span></span>
+        <span>PayLow</span>
+      </button>
+
+      <nav class="nav" aria-label="Основное меню">
+        <button class="nav-item active" type="button" data-view="main">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="nav-item" type="button" data-view="payments">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg>
+          <span>Платежи</span>
+        </button>
+        <button class="nav-item" type="button" data-view="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>История</span>
+        </button>
+        <button class="nav-item" type="button" data-view="cards">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+          <span>Карты</span>
+        </button>
+        <button class="nav-item" type="button" data-view="admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.5-4 3-6 7-6s6.5 2 7 6M18.5 4.5l1 1M18 2h2M21 5l-1 1"/></svg>
+          <span>Админ-панель</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" type="button" data-action="support">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.5 2c-.8.5-1.3 1-1.3 2M12 17h.01"/></svg>
+          <span>Поддержка</span>
+        </button>
+        <button class="profile-mini" type="button" data-action="profile">
+          <span class="avatar" id="sidebarAvatar">A</span>
+          <span class="profile-copy">
+            <strong id="sidebarName">Аккаунт</strong>
+            <small id="sidebarPhone">Войти</small>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <p class="eyebrow">Добро пожаловать</p>
+          <h1 id="pageTitle">Главная</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" data-action="notifications" aria-label="Уведомления">
+            <svg viewBox="0 0 24 24"><path d="M18 16H6l1.5-2V9a4.5 4.5 0 0 1 9 0v5zM10 19h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="top-profile" type="button" data-action="profile">
+            <span class="avatar" id="topAvatar">A</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="mainView">
+          <div class="dashboard-grid">
+            <section class="balance-card">
+              <div class="balance-head">
+                <div>
+                  <p>Общий баланс</p>
+                  <strong id="balanceValue">0 <span>UZS</span></strong>
+                </div>
+                <button class="balance-eye" type="button" id="toggleBalance" aria-label="Скрыть баланс">
+                  <svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+              </div>
+              <div class="balance-actions">
+                <button type="button" data-action="topup"><span class="action-icon">+</span><span>Пополнить</span></button>
+                <button type="button" data-action="transfer"><span class="action-icon arrow">↗</span><span>Перевести</span></button>
+                <button type="button" data-action="pay"><span class="action-icon card">▰</span><span>Оплатить</span></button>
+              </div>
+            </section>
+
+            <section class="quick-card">
+              <div class="section-heading">
+                <h2>Быстрые действия</h2>
+              </div>
+              <div class="quick-grid">
+                <button type="button" data-service="Мобильная связь">
+                  <span class="quick-icon purple">▥</span><span>Связь</span>
+                </button>
+                <button type="button" data-service="Интернет">
+                  <span class="quick-icon blue">◉</span><span>Интернет</span>
+                </button>
+                <button type="button" data-service="Коммунальные услуги">
+                  <span class="quick-icon orange">⌂</span><span>Коммунальные</span>
+                </button>
+                <button type="button" data-service="Образование">
+                  <span class="quick-icon green">◈</span><span>Образование</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div class="lower-grid">
+            <section class="panel transactions-panel">
+              <div class="section-heading">
+                <h2>Последние операции</h2>
+                <button type="button" class="text-button" data-view="history">Все операции</button>
+              </div>
+              <div class="transactions" id="recentTransactions">
+                <div class="empty-state">
+                  <span class="empty-icon">↗</span>
+                  <p>Операций пока нет</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel cards-panel">
+              <div class="section-heading">
+                <h2>Мои карты</h2>
+                <button type="button" class="text-button" data-action="add-card">Добавить</button>
+              </div>
+              <div id="cardsPreview">
+                <div class="empty-card">
+                  <span>＋</span>
+                  <p>Добавьте карту</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="insight-grid">
+            <section class="promo-card">
+              <div class="promo-copy">
+                <span class="promo-label">Кешбэк месяца</span>
+                <h2>Верните до <strong>5%</strong></h2>
+                <p>Оплачивайте покупки картой PayLow и получайте бонусы.</p>
+                <button type="button" id="cashbackButton">Получить кешбэк</button>
+              </div>
+              <div class="coin-orbit" aria-hidden="true">
+                <span class="coin coin-main">P</span>
+                <span class="coin coin-small">%</span>
+                <span class="orbit-dot dot-one"></span>
+                <span class="orbit-dot dot-two"></span>
+              </div>
+            </section>
+
+            <section class="panel converter-card">
+              <div class="section-heading">
+                <h2>Конвертер валют</h2>
+                <span class="demo-rate">Демо-курс</span>
+              </div>
+              <div class="converter">
+                <label>
+                  <span>У вас есть</span>
+                  <span class="currency-input">
+                    <input id="currencyAmount" type="number" min="0" value="100" aria-label="Сумма для конвертации">
+                    <select id="fromCurrency" aria-label="Исходная валюта">
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                      <option value="UZS">UZS</option>
+                    </select>
+                  </span>
+                </label>
+                <button class="swap-currency" id="swapCurrency" type="button" aria-label="Поменять валюты">⇄</button>
+                <label>
+                  <span>Вы получите</span>
+                  <span class="currency-input result">
+                    <output id="currencyResult">12 850</output>
+                    <select id="toCurrency" aria-label="Валюта конвертации">
+                      <option value="UZS">UZS</option>
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                    </select>
+                  </span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="paymentsView">
+          <div class="panel service-panel">
+            <div class="section-heading"><h2>Оплата услуг</h2></div>
+            <div class="service-list">
+              <button type="button" data-service="Мобильная связь"><span class="service-logo purple">▥</span><span><strong>Мобильная связь</strong><small>UzMobile, Beeline, Ucell</small></span><b>›</b></button>
+              <button type="button" data-service="Интернет"><span class="service-logo blue">◉</span><span><strong>Интернет</strong><small>Домашний интернет</small></span><b>›</b></button>
+              <button type="button" data-service="Коммунальные услуги"><span class="service-logo orange">⌂</span><span><strong>Коммунальные услуги</strong><small>Газ, вода, электричество</small></span><b>›</b></button>
+              <button type="button" data-service="Образование"><span class="service-logo green">◈</span><span><strong>Образование</strong><small>Обучение и курсы</small></span><b>›</b></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="historyView">
+          <div class="panel history-panel">
+            <div class="section-heading">
+              <h2>История операций</h2>
+              <select id="historyFilter" aria-label="Фильтр истории">
+                <option value="all">Все операции</option>
+                <option value="income">Пополнения</option>
+                <option value="expense">Расходы</option>
+              </select>
+            </div>
+            <div class="transactions" id="historyTransactions">
+              <div class="empty-state"><span class="empty-icon">↗</span><p>Операций пока нет</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="cardsView">
+          <div class="panel cards-page">
+            <div class="section-heading">
+              <h2>Мои карты</h2>
+              <button class="primary-small" type="button" data-action="add-card">Добавить карту</button>
+            </div>
+            <div class="cards-grid" id="cardsGrid">
+              <button class="empty-card large" type="button" data-action="add-card"><span>＋</span><p>Добавить карту</p></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="adminView">
+          <div class="admin-toolbar">
+            <div>
+              <p>Сводка за сегодня</p>
+              <strong>Администрирование PayLow</strong>
+            </div>
+            <div class="admin-toolbar-actions">
+              <button type="button" id="adminAddUser" class="primary-small">Добавить пользователя</button>
+              <button type="button" id="adminRefresh" class="primary-small admin-refresh">Обновить</button>
+            </div>
+          </div>
+
+          <div class="admin-stats">
+            <article class="stat-card">
+              <span class="stat-icon purple">▥</span>
+              <div><small>Пользователи</small><strong id="adminUsersCount">0</strong></div>
+              <span class="stat-trend">+12%</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon green">↗</span>
+              <div><small>Оборот сегодня</small><strong id="adminTurnover">0 UZS</strong></div>
+              <span class="stat-trend">+8%</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon orange">▰</span>
+              <div><small>Операции</small><strong id="adminOperations">0</strong></div>
+              <span class="stat-trend">+18%</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon blue">◉</span>
+              <div><small>Активные карты</small><strong id="adminCardsCount">0</strong></div>
+              <span class="stat-trend">+5%</span>
+            </article>
+          </div>
+
+          <div class="admin-grid">
+            <section class="panel admin-users">
+              <div class="section-heading">
+                <h2>Пользователи</h2>
+                <input id="userSearch" class="table-search" type="search" placeholder="Поиск пользователя">
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Пользователь</th><th>Телефон</th><th>Баланс</th><th>Статус</th><th></th></tr></thead>
+                  <tbody id="adminUsersTable"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel admin-activity">
+              <div class="section-heading"><h2>Последние операции</h2></div>
+              <div id="adminActivity" class="admin-activity-list"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
